@@ -14,6 +14,16 @@
   <div><h1>Сравнение мелодии: правила и модель</h1>
   <p class="hint">Загрузите песню (MP3, WAV, M4A…). Она обрабатывается прямо в браузере и никуда не отправляется. Обработка занимает 1–5 минут; первый раз дольше — скачиваются модели (около 300 МБ).</p></div>
 
+  <div class="card">
+    <div class="row">
+      <label class="s" style="flex:1">Ключ Claude (необязательно)
+        <input id="key" type="password" autocomplete="off" placeholder="sk-ant-…" style="flex:1;padding:6px 8px;border:1px solid var(--line);border-radius:6px;font:inherit">
+      </label>
+      <button id="keyClear">Забыть ключ</button>
+    </div>
+    <p class="hint" id="keyHint">С ключом слоги текста расставляет Claude (точнее), без ключа — правила. Ключ хранится только в этом браузере и отправляется только в API Anthropic.</p>
+  </div>
+
   <div id="drop">Перетащите файл сюда или нажмите, чтобы выбрать<input id="file" type="file" accept="audio/*" hidden></div>
 
   <div id="status" class="card" style="display:none">
@@ -65,6 +75,6 @@
       </div>
     </div>
   </div>
-</main>
+</main>
 </body>
 </html>
