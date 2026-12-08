@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сравнение мелодии: правила и модель</title>
+<style>:root{--bg:#f6f6f4;--panel:#fff;--ink:#1d1d1b;--mute:#6b6b66;--line:#e2e1dc;--acc:#2f6fd6;--rules:#d9622b;--model:#2f8f6a}*{box-sizing:border-box}body{color:var(--ink);background:var(--bg);margin:0;font:14px/1.45 system-ui,sans-serif}main{flex-direction:column;gap:14px;max-width:1100px;margin:0 auto;padding:22px;display:flex}h1{margin:0;font-size:20px}.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}.row{flex-wrap:wrap;align-items:center;gap:14px;display:flex}button,.btn{font:inherit;border:1px solid var(--line);cursor:pointer;color:inherit;background:#fff;border-radius:6px;padding:6px 14px;text-decoration:none}button.on{color:#fff;background:var(--acc);border-color:var(--acc)}button.rules.on{background:var(--rules);border-color:var(--rules)}button.model.on{background:var(--model);border-color:var(--model)}button:disabled{opacity:.5;cursor:default}.hint{color:var(--mute);font-size:12px}#drop{border:2px dashed var(--line);text-align:center;cursor:pointer;background:var(--panel);border-radius:10px;padding:28px}#drop.over{border-color:var(--acc);background:#f3f6fd}progress{width:100%;height:10px}#log{max-height:120px;color:var(--mute);white-space:pre-wrap;margin:8px 0 0;font:12px ui-monospace,monospace;overflow:auto}#player{display:none}#roll{border:1px solid var(--line);cursor:pointer;background:#fbfbf9;border-radius:8px;width:100%;height:320px;display:block}#seek{flex:1}#time{font-variant-numeric:tabular-nums;color:var(--mute);min-width:110px}label.s{color:var(--mute);align-items:center;gap:6px;display:flex}textarea{width:100%;min-height:60px;font:inherit;border:1px solid var(--line);border-radius:6px;padding:8px}kbd{border:1px solid var(--line);background:#fff;border-radius:4px;padding:0 4px;font-size:12px}.stat{color:var(--mute)}</style>
+  <script type="module" crossorigin src="./compare.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
+  <link rel="modulepreload" crossorigin href="./assets/src-N7zff_cU.js">
+</head>
+<body>
+<main>
+  <div><h1>Сравнение мелодии: правила и модель</h1>
+  <p class="hint">Загрузите песню (MP3, WAV, M4A…). Она обрабатывается прямо в браузере и никуда не отправляется. Обработка занимает 1–5 минут; первый раз дольше — скачиваются модели (около 300 МБ).</p></div>
+
+  <div id="drop">Перетащите файл сюда или нажмите, чтобы выбрать<input id="file" type="file" accept="audio/*" hidden></div>
+
+  <div id="status" class="card" style="display:none">
+    <div class="row"><b id="stage">Подготовка</b><span id="pct" class="stat"></span></div>
+    <progress id="bar" max="1" value="0"></progress>
+    <pre id="log"></pre>
+  </div>
+
+  <div id="player">
+    <div class="card">
+      <div class="row"><b id="title"></b><span id="info" class="stat"></span></div>
+      <div class="row" style="margin-top:10px">
+        <button id="play">▶ Играть</button>
+        <input id="seek" type="range" min="0" max="1000" value="0">
+        <span id="time">0:00 / 0:00</span>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <span>Мелодия:</span>
+        <button class="rules" data-v="rules">Правила</button>
+        <button class="model" data-v="model">Модель</button>
+        <button data-v="none">Без мелодии</button>
+        <span style="margin-left:12px">Фон:</span>
+        <button data-src="mix">Оригинал</button>
+        <button data-src="vocals">Только голос</button>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <label class="s">Громкость фона <input id="volA" type="range" min="0" max="100" value="70"></label>
+        <label class="s">Громкость мелодии <input id="volS" type="range" min="0" max="100" value="45"></label>
+        <label class="s"><input id="other" type="checkbox" checked> второй вариант контуром</label>
+      </div>
+      <p class="hint">Клавиши: <kbd>Пробел</kbd> играть/пауза, <kbd>1</kbd> правила, <kbd>2</kbd> модель, <kbd>0</kbd> без мелодии, <kbd>←</kbd>/<kbd>→</kbd> ±5 с. Клик по нотам перематывает.</p>
+    </div>
+
+    <canvas id="roll" style="margin-top:14px"></canvas>
+
+    <div class="card" style="margin-top:14px">
+      <div class="row">
+        <span>Какой вариант лучше:</span>
+        <button data-pref="rules" class="rules">Правила</button>
+        <button data-pref="model" class="model">Модель</button>
+        <button data-pref="same">Одинаково</button>
+      </div>
+      <textarea id="comment" style="margin-top:8px" placeholder="Комментарий: что не так и где (время)"></textarea>
+      <div class="row" style="margin-top:8px">
+        <button id="feedback">Скачать отзыв (.json)</button>
+        <a id="dlRules" class="btn" download>Скачать .kar (правила)</a>
+        <a id="dlModel" class="btn" download>Скачать .kar (модель)</a>
+        <a id="dlVb4" class="btn" download>Скачать .vb4</a>
+      </div>
+    </div>
+  </div>
+</main>
+</body>
+</html>
