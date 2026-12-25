@@ -1,4 +1,4 @@
-import{n as e}from"./assets/src-BZCZYA-v.js";var t={decode:`Чтение файла`,separation:`Отделение голоса от музыки`,beats:`Темп`,melody:`Мелодия голоса`,lyrics:`Распознавание текста`,kar:`Сборка .kar`,vb4:`Сборка .vb4`,done:`Готово`},n=class extends HTMLElement{root=this.attachShadow({mode:`open`});connectedCallback(){this.root.innerHTML=`
+import{n as e}from"./assets/src-_vvu1oKS.js";var t={decode:`Чтение файла`,separation:`Отделение голоса от музыки`,beats:`Темп`,melody:`Мелодия голоса`,lyrics:`Распознавание текста`,kar:`Сборка .kar`,vb4:`Сборка .vb4`,done:`Готово`},n=class extends HTMLElement{root=this.attachShadow({mode:`open`});connectedCallback(){this.root.innerHTML=`
       <style>
         :host { display: block; font: 14px/1.4 system-ui, sans-serif; max-width: 480px; }
         .box { border: 1px dashed #999; border-radius: 8px; padding: 16px; }

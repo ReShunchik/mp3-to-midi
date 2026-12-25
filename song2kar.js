@@ -1,1 +1,1 @@
-export{t as DEFAULT_WHISPER_MODEL,n as convert,r as lyricsFromTexts}from"./assets/src-BZCZYA-v.js";
+export{t as DEFAULT_WHISPER_MODEL,n as convert,r as lyricsFromTexts}from"./assets/src-_vvu1oKS.js";
