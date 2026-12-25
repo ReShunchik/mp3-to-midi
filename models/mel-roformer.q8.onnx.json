@@ -1,0 +1,16 @@
+{
+ "size": 232834507,
+ "sha256": "0b2234ff01eabd9ba3122c97b165c97e116b1018cc72fb7747435621541b68f9",
+ "parts": [
+  "mel-roformer.q8.onnx.p00",
+  "mel-roformer.q8.onnx.p01",
+  "mel-roformer.q8.onnx.p02",
+  "mel-roformer.q8.onnx.p03",
+  "mel-roformer.q8.onnx.p04",
+  "mel-roformer.q8.onnx.p05",
+  "mel-roformer.q8.onnx.p06",
+  "mel-roformer.q8.onnx.p07",
+  "mel-roformer.q8.onnx.p08",
+  "mel-roformer.q8.onnx.p09"
+ ]
+}

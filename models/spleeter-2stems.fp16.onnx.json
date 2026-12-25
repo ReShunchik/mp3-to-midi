@@ -1,0 +1,8 @@
+{
+ "size": 39342911,
+ "sha256": "6fdec16b5395631d5d91899b740544fcc759ef121e399cd15e972339d1fc1744",
+ "parts": [
+  "spleeter-2stems.fp16.onnx.p00",
+  "spleeter-2stems.fp16.onnx.p01"
+ ]
+}
